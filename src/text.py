@@ -84,7 +84,7 @@ def run():
 
     torch.manual_seed(42)
     torch.set_num_threads(2)
-    tickets = read_tickets(RAW / "tickets.csv")
+    tickets = read_tickets(RAW / "tickets.csv").rename(columns={"ticket_text": "text"})
     corpus = tickets.text.map(preprocess).tolist()
     processed = [" ".join(words) for words in corpus]
     stats = {}
@@ -177,4 +177,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    from src.text import run as run_training
+
+    run_training()
