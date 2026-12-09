@@ -44,3 +44,7 @@ Python 3.12.16, NumPy 2.3.5, pandas 2.2.3. Raw shape (4080, 21), with 80 exact d
 | refund_requested | 4080 | 0.10686275 | 0.30897653 | 0 | 0 | 0 | 0 | 1 |
 
 Dates use DD-MM-YYYY. Median rating (4.1) and age (41.0) preserve typical values and limit sensitivity to extremes. The cleaned data has 410 price outliers under the IQR rule. We keep and flag them because a large purchase can be legitimate.
+
+## Feature choices
+
+Distance bands end at 3 km, 6 km and infinity. Basic, Silver and Gold use codes 0, 1 and 2. Alphabetical encoding would put Gold before Silver. These codes preserve membership progression. Model scalers fit on training folds so held-out values do not determine the scale. The brief computes cleaning and segmentation statistics across all rows, a known evaluation simplification.
