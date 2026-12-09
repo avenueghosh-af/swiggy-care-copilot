@@ -1,0 +1,6 @@
+# Model registry
+
+| Item | file | data | type | parameters | ROC_AUC | F1 | date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | models/model_v1.pkl | data/processed/orders_model.csv | Logistic regression | {'memory': None, 'steps': [('standardscaler', StandardScaler()), ('logisticregression', LogisticRegression(max_iter=3000, random_state=42))], 'transform_input': None, 'verbose': False, 'standardscaler': StandardScaler(), 'logisticregression': LogisticRegression(max_iter=3000, random_state=42), 'standardscaler__copy': True, 'standardscaler__with_mean': True, 'standardscaler__with_std': True, 'logisticregression__C': 1.0, 'logisticregression__class_weight': None, 'logisticregression__dual': False, 'logisticregression__fit_intercept': True, 'logisticregression__intercept_scaling': 1, 'logisticregression__l1_ratio': 0.0, 'logisticregression__max_iter': 3000, 'logisticregression__n_jobs': None, 'logisticregression__penalty': 'deprecated', 'logisticregression__random_state': 42, 'logisticregression__solver': 'lbfgs', 'logisticregression__tol': 0.0001, 'logisticregression__verbose': 0, 'logisticregression__warm_start': False} | 0.79011107 | 0.34285714 | 2026-12-09 |
+| 1 | models/model_v2.pkl | data/processed/orders_model.csv | Tuned XGBoost | {'subsample': 0.7, 'max_depth': 2, 'learning_rate': 0.03} | 0.79651995 | 0.34615385 | 2026-12-09 |
